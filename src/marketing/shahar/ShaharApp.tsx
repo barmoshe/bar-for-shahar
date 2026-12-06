@@ -367,6 +367,10 @@ function Page() {
                 בילדר AI, Full-stack, ופיתוח משחקים וכלים עם AI.
               </li>
               <li>
+                <span className="shahar-q">לדלג על מקום מסוים?</span>
+                לא, אין מקום שצריך לדלג עליו.
+              </li>
+              <li>
                 <span className="shahar-q">עוד משהו?</span>
                 אם זה מעניין את הקבוצה, אשמח להראות שם את Playmark.
               </li>
