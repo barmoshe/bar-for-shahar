@@ -36,9 +36,9 @@ const GAMES: Game[] = [
   {
     id: "tachroz",
     title: "תחרוז",
-    body: "מאמן פריסטייל בעברית. ביט מתנגן, מילים מתחרזות נוחתות על הביט ואתה משלים את השורה. כולל קישור שמאתגר חבר על אותו סיבוב.",
+    body: "מאמן פריסטייל בעברית. ביט מתנגן, מילים מתחרזות נוחתות על הביט ואתה משלים את השורה.",
     stack: "Web Audio · Capacitor",
-    status: "באוויר, ווב ואפליקציה",
+    status: "Web ואפליקציה",
     href: "https://tachroz.bar-builds.com",
     cta: "לשחק",
     tall: true,
@@ -46,27 +46,27 @@ const GAMES: Game[] = [
   {
     id: "playmark",
     title: "Playmark",
-    body: "מסמנים מה רואים תוך כדי משחק, ו-Claude Code או Codex מקבלים את הפריים, הלוג והקוד ומתקנים. עובד עם Godot, Unity, Cocos Creator ו-three.js.",
-    stack: "קוד פתוח · תוסף ל-Claude Code",
-    status: "גרסה 0.5.0",
+    body: "מסמנים באג תוך כדי משחק, ו-Claude Code או Codex מקבלים צילום, לוג וקוד ומתקנים. Godot, Unity, Cocos Creator ו-three.js.",
+    stack: "Claude Code plugin",
+    status: "Open source · v0.5.0",
     href: "https://playmark.bar-builds.com",
     cta: "לאתר",
   },
   {
     id: "duck",
     title: "Duck or no duck ?!",
-    body: "משחק הישרדות מלמעלה: אוכלים, גדלים ומתפתחים ברשת מזון של פירות, בשר ודגים.",
+    body: "משחק הישרדות: אוכלים, גדלים ומתפתחים ברשת מזון.",
     stack: "Godot 4",
-    status: "באוויר, בדפדפן",
+    status: "",
     href: "https://barmoshe.github.io/duck-or-no-duck/",
     cta: "לשחק",
   },
   {
     id: "monkey",
     title: "Monkey Bananas",
-    body: "קליקר שבונה ציוויליזציה של בננות. עבר מ-Phaser ל-Godot, רץ בדפדפן ובטלפון, עם 55 בדיקות.",
+    body: "משחק idle על בננות. הועבר מ-Phaser ל-Godot, רץ בדפדפן ובטלפון.",
     stack: "Godot 4",
-    status: "באוויר, בדפדפן",
+    status: "",
     href: "https://monkey-bananas.vercel.app",
     cta: "לשחק",
     tall: true,
@@ -74,9 +74,9 @@ const GAMES: Game[] = [
   {
     id: "odsevev",
     title: "עד סבב",
-    body: "משחק idle סאטירי על עונת בחירות, עם מד חשד ושמירת התקדמות. שוחרר בקבוצה באוקטובר.",
-    stack: "ווב, מובייל קודם",
-    status: "באוויר, בדפדפן",
+    body: "משחק idle סאטירי על בחירות.",
+    stack: "Web",
+    status: "",
     href: "https://od-sevev.bar-builds.com",
     cta: "לשחק",
     tall: true,
@@ -84,18 +84,18 @@ const GAMES: Game[] = [
   {
     id: "biome",
     title: "Biome Synth",
-    body: "עולם שמנגנים בו: כל ביום הוא כלי, ו-DJ של AI מלחין איתך או בשבילך.",
+    body: "כלי נגינה בדפדפן עם DJ של AI.",
     stack: "Tone.js · Three.js",
-    status: "באוויר, בדפדפן",
+    status: "",
     href: "https://biome-synth.lovable.app/",
     cta: "לנגן",
   },
   {
     id: "bloom",
     title: "Bloom Garden",
-    body: "צובטים באוויר מול המצלמה כדי לקטוף פרחים. זיהוי הידיים רץ על המכשיר, הווידאו לא יוצא מהדפדפן.",
+    body: "קוטפים פרחים בתנועת צביטה מול המצלמה. זיהוי הידיים רץ על המכשיר.",
     stack: "MediaPipe",
-    status: "באוויר, בדפדפן",
+    status: "",
     href: "https://bloom-garden-five.vercel.app",
     cta: "לשחק",
   },
@@ -104,21 +104,21 @@ const GAMES: Game[] = [
 const PATH = [
   {
     initials: "J",
-    name: "ג'ומסי",
+    name: "Joomsy",
     role: "מפתח תוכנה",
-    body: "המפתח הראשי בסטארטאפ בשלבים מוקדמים, צוות של חמישה. Full-stack ו-DevOps, ותשלומי Stripe שחיברתי מקצה לקצה, מהתכנון ועד פרודקשן.",
+    body: "סטארטאפ בשלבים מוקדמים, צוות של חמישה. Full-stack ו-DevOps.",
   },
   {
     initials: "AI",
     name: "עצמאי",
     role: "בילדר AI",
-    body: "MVP-ים ללקוחות מבריף ועד דיפלוי: אפליקציות ווב, דפי נחיתה ופייפליין שמרנדר וידאו בפרודקשן.",
+    body: "MVPs ללקוחות, מהבריף ועד deploy.",
   },
   {
     initials: "B.Sc",
-    name: "אפקה",
-    role: "מדעי המחשב",
-    body: "מאסמבלי ועד .NET, מערכות הפעלה, מבני נתונים ואלגוריתמים. ובנוסף סדנת DevOps בוויקס: EKS, Kubernetes ו-Terraform.",
+    name: "Afeka",
+    role: "תואר ראשון במדעי המחשב",
+    body: "ובנוסף סדנת DevOps ב-Wix: EKS, Kubernetes ו-Terraform.",
   },
 ];
 
@@ -177,17 +177,17 @@ function Page() {
         <section className="shahar-hero">
           <div className="shahar-wrap shahar-hero-grid">
             <div className="shahar-hero-copy" data-reveal>
-              <p className="shahar-eyebrow">נבנה בשביל שחר בר</p>
-              <h1>בילדר AI שבונה משחקים, כלים ומוצרים עד הסוף</h1>
+              <p className="shahar-eyebrow">לשחר בר, דרך cv@shahar.bar</p>
+              <h1>בר משה, בילדר AI ומפתח Full-stack</h1>
               <p className="shahar-lead">
-                שחר, אני בר מקבוצת Game Dev - AI, זה ששיתף את Playmark. ראיתי את הפוסט, ומעבר לקובץ למייל, הנה עמוד בשפה של SBS Games
-                עם מה שבניתי, חי ולחיץ. ביום Full-stack ו-DevOps בסטארטאפ, בערב
-                משחקים ב-Godot וכלים שנותנים לסוכן AI לתקן משחק תוך כדי משחק.
+                אני מהקבוצה Game Dev - AI, שיתפתי שם את Playmark. ביום אני מפתח{" "}
+                <span className="shahar-nw">Full-stack</span> ו-DevOps ב-Joomsy, סטארטאפ של חמישה אנשים. בשאר הזמן אני
+                בונה משחקים ב-Godot וב-Web, וכלים ל-Claude Code.
               </p>
               <div className="shahar-cta-row">
                 <a className="shahar-btn" href={waHref} data-ach="talk" target="_blank" rel="noopener noreferrer">
                   <WhatsIcon />
-                  לדבר איתי
+                  WhatsApp
                 </a>
                 <a className="shahar-btn-ghost" href={CV_HREF} data-ach="cv" target="_blank" rel="noopener noreferrer">
                   קורות חיים
@@ -209,7 +209,7 @@ function Page() {
                 </button>
                 <figcaption>
                   <strong>בר משה</strong>
-                  <span>בילדר AI ומפתח Full-stack</span>
+                  <span>בילדר AI ו-Full-stack</span>
                 </figcaption>
               </figure>
               <figure className="shahar-face">
@@ -221,7 +221,7 @@ function Page() {
                 />
                 <figcaption>
                   <strong>תחרוז</strong>
-                  <span>משחק ריתם בעברית</span>
+                  <span>משחק קצב בעברית</span>
                   <a href="https://tachroz.bar-builds.com" data-ach="play-tachroz" target="_blank" rel="noopener noreferrer">לשחק ←</a>
                 </figcaption>
               </figure>
@@ -234,7 +234,7 @@ function Page() {
                 />
                 <figcaption>
                   <strong>Playmark</strong>
-                  <span>AI שמתקן משחקים</span>
+                  <span>Claude Code plugin</span>
                   <a href="https://playmark.bar-builds.com" data-ach="play-playmark" target="_blank" rel="noopener noreferrer">לאתר ←</a>
                 </figcaption>
               </figure>
@@ -249,9 +249,9 @@ function Page() {
         <section className="shahar-section shahar-muted" id="games" aria-labelledby="games-h" data-ach-view="view-games">
           <div className="shahar-wrap">
             <div className="shahar-head" data-reveal>
-              <p className="shahar-stage">שלב 1 מתוך 4</p>
-              <h2 id="games-h">המשחקים והכלים</h2>
-              <p>כולם באוויר. כל משחק שתפתח שווה XP, והם נפתחים בלשונית חדשה כדי שלא תאבד את ההתקדמות.</p>
+              <p className="shahar-stage">שלב 1/4</p>
+              <h2 id="games-h">משחקים וכלים שבניתי</h2>
+              <p>כולם באוויר.</p>
             </div>
             <div className="shahar-courses">
               {GAMES.map((g) => (
@@ -268,7 +268,7 @@ function Page() {
                   <div className="shahar-course-body">
                     <p>{g.body}</p>
                     <p className="shahar-with" dir="auto">{g.stack}</p>
-                    <p className="shahar-price">{g.status}</p>
+                    {g.status && <p className="shahar-price">{g.status}</p>}
                     <a
                       className="shahar-btn shahar-btn-block"
                       href={g.href}
@@ -290,9 +290,8 @@ function Page() {
         <section className="shahar-section" id="more" aria-labelledby="more-h" data-ach-view="view-more">
           <div className="shahar-wrap">
             <div className="shahar-head" data-reveal>
-              <p className="shahar-stage">שלב 2 מתוך 4</p>
-              <h2 id="more-h">מעבר למשחקים</h2>
-              <p>מה שאני מביא לצוות, שחר, מעבר לג&apos;אמים של הערב.</p>
+              <p className="shahar-stage">שלב 2/4</p>
+              <h2 id="more-h">AI ו-Full-stack</h2>
             </div>
             <div className="shahar-services">
               <article className="shahar-service" data-reveal>
@@ -301,9 +300,9 @@ function Page() {
                 </span>
                 <h3>סוכנים וכלי AI</h3>
                 <p>
-                  שרתי MCP, תוספים ל-Claude Code ול-Codex, וסוכנים שרצים כתהליכים
-                  עמידים. פרויקט Temporal שלי, worker-ים ב-Go, Python ו-TypeScript
-                  בתהליך אחד, נבחר ל-Code Exchange של Temporal.
+                  שרתי MCP, תוספים ל-Claude Code ול-Codex, וסוכנים על Temporal.
+                  פרויקט Temporal שלי, תהליך אחד שמריץ workers ב-Go, Python
+                  ו-TypeScript, מופיע ב-Code Exchange של Temporal.
                 </p>
                 <a className="shahar-btn-ghost" href={TEMPORAL} target="_blank" rel="noopener noreferrer">
                   ב-Code Exchange
@@ -315,8 +314,9 @@ function Page() {
                 </span>
                 <h3>Full-stack ו-DevOps</h3>
                 <p>
-                  React, Next.js ו-Node בצד אחד, AWS, Docker, Kubernetes ו-Terraform
-                  בצד השני. אני מחזיק מוצר בפרודקשן, לא רק דמו.
+                  ב-Joomsy אני המפתח הראשי: React, Next.js, Node, ותשלומי Stripe
+                  שחיברתי מהתכנון ועד production. בצד התשתיות AWS, Docker,
+                  Kubernetes ו-Terraform.
                 </p>
                 <a className="shahar-btn-ghost" href={GITHUB} target="_blank" rel="noopener noreferrer">
                   GitHub
@@ -330,11 +330,10 @@ function Page() {
         <section className="shahar-section shahar-muted" id="path" aria-labelledby="path-h" data-ach-view="view-path">
           <div className="shahar-wrap">
             <div className="shahar-head" data-reveal>
-              <p className="shahar-stage">שלב 3 מתוך 4</p>
+              <p className="shahar-stage">שלב 3/4</p>
               <h2 id="path-h">
-                איפה <span>בר</span> בנה את זה
+                ניסיון והשכלה
               </h2>
-              <p>שלוש תחנות, כולן עם קוד שעלה לאוויר.</p>
             </div>
             <div className="shahar-team">
               {PATH.map((p) => (
@@ -354,31 +353,31 @@ function Page() {
         {/* --- close: the answers his post asks for --- */}
         <section className="shahar-section" id="answers" aria-labelledby="answers-h" data-ach-view="view-answers">
           <div className="shahar-wrap shahar-answers" data-reveal>
-            <p className="shahar-stage">שלב 4 מתוך 4 · הבוס</p>
-            <h2 id="answers-h">שחר, התשובות לשאלות מהפוסט</h2>
+            <p className="shahar-stage">שלב 4/4 · הבוס</p>
+            <h2 id="answers-h">התשובות לפוסט</h2>
             <LevelComplete />
             <ol>
               <li>
-                <span className="shahar-q">אפשר להעביר?</span>
-                כן, מאשר להעביר אותי למקומות שאתה חושב שזה יעיל.
+                <span className="shahar-q">להעביר?</span>
+                כן, לכל מקום שאתה חושב שמתאים.
               </li>
               <li>
-                <span className="shahar-q">אילו תפקידים?</span>
+                <span className="shahar-q">תפקידים וכיוונים</span>
                 בילדר AI, Full-stack, ופיתוח משחקים וכלים עם AI.
               </li>
               <li>
-                <span className="shahar-q">לדלג על מקום מסוים?</span>
-                לא, אין מקום שצריך לדלג עליו.
+                <span className="shahar-q">לדלג על מקום?</span>
+                לא.
               </li>
               <li>
-                <span className="shahar-q">עוד משהו?</span>
-                אם זה מעניין את הקבוצה, אשמח להראות שם את Playmark.
+                <span className="shahar-q">עוד משהו</span>
+                אם זה מעניין את הקבוצה, אשמח להציג שם את Playmark.
               </li>
             </ol>
             <div className="shahar-cta-row">
               <a className="shahar-btn" href={waHref} data-ach="talk" target="_blank" rel="noopener noreferrer">
                 <WhatsIcon />
-                וואטסאפ
+                WhatsApp
               </a>
               <a className="shahar-btn-ghost" href={mailHref} data-ach="talk">
                 מייל
@@ -395,17 +394,17 @@ function Page() {
         <div className="shahar-wrap shahar-foot-grid">
           <div>
             <p className="shahar-foot-name">בר משה</p>
-            <p>בילדר AI ומפתח Full-stack. בונה משחקים, כלים ומוצרים עם AI.</p>
+            <p>בילדר AI ומפתח Full-stack.</p>
             <a className="shahar-btn" href={waHref} data-ach="talk" target="_blank" rel="noopener noreferrer">
               <WhatsIcon />
-              וואטסאפ
+              WhatsApp
             </a>
           </div>
           <div>
             <p className="shahar-foot-h">בעמוד</p>
             <a href="#games">משחקים</a>
-            <a href="#more">מעבר למשחקים</a>
-            <a href="#answers">התשובות</a>
+            <a href="#more">AI ו-Full-stack</a>
+            <a href="#answers">התשובות לפוסט</a>
           </div>
           <div>
             <p className="shahar-foot-h">קישורים</p>

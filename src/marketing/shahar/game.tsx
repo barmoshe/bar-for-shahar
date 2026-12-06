@@ -22,21 +22,21 @@ import {
 export type Ach = { id: string; title: string; xp: number; icon: string; secret?: boolean };
 
 export const ACHS: Ach[] = [
-  { id: "start", title: "נכנסת למשחק", xp: 10, icon: "🎮" },
-  { id: "face", title: "פגשת את הדמות", xp: 10, icon: "👋" },
-  { id: "view-games", title: "גילית את שלב המשחקים", xp: 10, icon: "🗺️" },
-  { id: "view-more", title: "גילית מה מעבר למשחקים", xp: 10, icon: "🗺️" },
-  { id: "view-path", title: "גילית איפה בר בנה את זה", xp: 10, icon: "🗺️" },
-  { id: "view-answers", title: "הגעת לבוס האחרון", xp: 10, icon: "🏁" },
-  { id: "play-tachroz", title: "שיחקת בתחרוז", xp: 20, icon: "🎤" },
-  { id: "play-playmark", title: "פתחת את Playmark", xp: 20, icon: "🛠️" },
-  { id: "play-duck", title: "שיחקת ב-Duck or no duck", xp: 20, icon: "🦆" },
-  { id: "play-monkey", title: "שיחקת ב-Monkey Bananas", xp: 20, icon: "🍌" },
-  { id: "play-odsevev", title: "שיחקת בעד סבב", xp: 20, icon: "🗳️" },
-  { id: "play-biome", title: "ניגנת ב-Biome Synth", xp: 20, icon: "🎹" },
-  { id: "play-bloom", title: "קטפת פרח ב-Bloom Garden", xp: 20, icon: "🌸" },
-  { id: "cv", title: "הורדת את דף הדמות", xp: 30, icon: "📜" },
-  { id: "talk", title: "פתחת ערוץ עם בר", xp: 40, icon: "💬" },
+  { id: "start", title: "נכנסת", xp: 10, icon: "🎮" },
+  { id: "face", title: "לחצת על התמונה", xp: 10, icon: "👋" },
+  { id: "view-games", title: "שלב המשחקים", xp: 10, icon: "🗺️" },
+  { id: "view-more", title: "שלב ה-AI", xp: 10, icon: "🗺️" },
+  { id: "view-path", title: "שלב הניסיון", xp: 10, icon: "🗺️" },
+  { id: "view-answers", title: "הגעת לבוס", xp: 10, icon: "🏁" },
+  { id: "play-tachroz", title: "תחרוז", xp: 20, icon: "🎤" },
+  { id: "play-playmark", title: "Playmark", xp: 20, icon: "🛠️" },
+  { id: "play-duck", title: "Duck or no duck", xp: 20, icon: "🦆" },
+  { id: "play-monkey", title: "Monkey Bananas", xp: 20, icon: "🍌" },
+  { id: "play-odsevev", title: "עד סבב", xp: 20, icon: "🗳️" },
+  { id: "play-biome", title: "Biome Synth", xp: 20, icon: "🎹" },
+  { id: "play-bloom", title: "Bloom Garden", xp: 20, icon: "🌸" },
+  { id: "cv", title: "קורות חיים", xp: 30, icon: "📜" },
+  { id: "talk", title: "יצרת קשר", xp: 40, icon: "💬" },
   { id: "konami", title: "קוד סודי", xp: 50, icon: "🕹️", secret: true },
 ];
 
@@ -317,7 +317,7 @@ export function LevelComplete() {
       <span aria-hidden="true">🏆</span>
       <div>
         <strong>השלב הושלם, {xp} XP</strong>
-        <p>מצאת הכל. נשאר רק להעביר את בר לשלב הבא.</p>
+        <p>מצאת את כל ההישגים.</p>
       </div>
     </div>
   );

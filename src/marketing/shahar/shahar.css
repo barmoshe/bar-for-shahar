@@ -830,3 +830,7 @@
   font-size: 0.92rem;
   opacity: 0.95;
 }
+
+.shahar-nw {
+  white-space: nowrap;
+}
