@@ -369,10 +369,6 @@ function Page() {
                 <span className="shahar-q">לדלג על מקום?</span>
                 לא.
               </li>
-              <li>
-                <span className="shahar-q">עוד משהו</span>
-                אם זה מעניין את הקבוצה, אשמח להציג שם את Playmark.
-              </li>
             </ol>
             <div className="shahar-cta-row">
               <a className="shahar-btn" href={waHref} data-ach="talk" target="_blank" rel="noopener noreferrer">
