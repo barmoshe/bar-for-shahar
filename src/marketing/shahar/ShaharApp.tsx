@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useReveal } from "@/src/lib/reveal";
 import { buildMailtoHref, buildWhatsAppHref } from "@/src/lib/contact";
+import { GameProvider, Hud, LevelComplete, XpTag } from "./game";
 
 // bar-for-shahar: a one-page pitch for Shahar Bar, built in the layout language
 // of SBS Games (sbsgames.dev, where shahar.bar points): soft blue gradient hero
@@ -71,6 +72,16 @@ const GAMES: Game[] = [
     tall: true,
   },
   {
+    id: "odsevev",
+    title: "עד סבב",
+    body: "משחק idle סאטירי על עונת בחירות, עם מד חשד ושמירת התקדמות. שוחרר בקבוצה באוקטובר.",
+    stack: "ווב, מובייל קודם",
+    status: "באוויר, בדפדפן",
+    href: "https://od-sevev.bar-builds.com",
+    cta: "לשחק",
+    tall: true,
+  },
+  {
     id: "biome",
     title: "Biome Synth",
     body: "עולם שמנגנים בו: כל ביום הוא כלי, ו-DJ של AI מלחין איתך או בשבילך.",
@@ -123,13 +134,23 @@ function WhatsIcon() {
 }
 
 export function ShaharApp() {
+  return (
+    <div className="shahar-root">
+      <GameProvider>
+        <Page />
+      </GameProvider>
+    </div>
+  );
+}
+
+function Page() {
   useReveal();
 
   const waHref = buildWhatsAppHref("היי בר, ראיתי את העמוד שבנית בשבילי. ");
   const mailHref = buildMailtoHref("בר משה, בשביל שחר");
 
   return (
-    <div className="shahar-root">
+    <div>
       <a className="shahar-skip" href="#main">
         דילוג לתוכן
       </a>
@@ -144,21 +165,8 @@ export function ShaharApp() {
               bar for <b>Shahar</b>
             </span>
           </a>
-          <ul className="shahar-links">
-            <li>
-              <a href="#games">משחקים</a>
-            </li>
-            <li>
-              <a href="#more">מעבר למשחקים</a>
-            </li>
-            <li>
-              <a href="#path">הדרך</a>
-            </li>
-            <li>
-              <a href="#answers">התשובות</a>
-            </li>
-          </ul>
-          <a className="shahar-pill" href={LINKEDIN}>
+          <Hud />
+          <a className="shahar-pill" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
         </nav>
@@ -172,16 +180,16 @@ export function ShaharApp() {
               <p className="shahar-eyebrow">נבנה בשביל שחר בר</p>
               <h1>בילדר AI שבונה משחקים, כלים ומוצרים עד הסוף</h1>
               <p className="shahar-lead">
-                שחר, ראיתי את הפוסט. מעבר לקובץ למייל, הנה עמוד בשפה של SBS Games
+                שחר, אני בר מקבוצת Game Dev - AI, זה ששיתף את Playmark. ראיתי את הפוסט, ומעבר לקובץ למייל, הנה עמוד בשפה של SBS Games
                 עם מה שבניתי, חי ולחיץ. ביום Full-stack ו-DevOps בסטארטאפ, בערב
                 משחקים ב-Godot וכלים שנותנים לסוכן AI לתקן משחק תוך כדי משחק.
               </p>
               <div className="shahar-cta-row">
-                <a className="shahar-btn" href={waHref}>
+                <a className="shahar-btn" href={waHref} data-ach="talk" target="_blank" rel="noopener noreferrer">
                   <WhatsIcon />
                   לדבר איתי
                 </a>
-                <a className="shahar-btn-ghost" href={CV_HREF}>
+                <a className="shahar-btn-ghost" href={CV_HREF} data-ach="cv" target="_blank" rel="noopener noreferrer">
                   קורות חיים
                 </a>
               </div>
@@ -189,13 +197,16 @@ export function ShaharApp() {
 
             <div className="shahar-faces" data-reveal>
               <figure className="shahar-face shahar-face-main">
-                <Image
-                  src={`${BASE}/img/bar.webp`}
-                  alt="בר משה"
-                  width={220}
-                  height={220}
-                  priority
-                />
+                <button type="button" className="shahar-face-btn" data-ach="face" aria-label="להכיר את בר">
+                  <Image
+                    src={`${BASE}/img/bar.webp`}
+                    alt="בר משה"
+                    width={220}
+                    height={220}
+                    priority
+                  />
+                  <span className="shahar-face-hint" aria-hidden="true">לחץ עליי</span>
+                </button>
                 <figcaption>
                   <strong>בר משה</strong>
                   <span>בילדר AI ומפתח Full-stack</span>
@@ -211,7 +222,7 @@ export function ShaharApp() {
                 <figcaption>
                   <strong>תחרוז</strong>
                   <span>משחק ריתם בעברית</span>
-                  <a href="https://tachroz.bar-builds.com">לשחק ←</a>
+                  <a href="https://tachroz.bar-builds.com" data-ach="play-tachroz" target="_blank" rel="noopener noreferrer">לשחק ←</a>
                 </figcaption>
               </figure>
               <figure className="shahar-face">
@@ -224,7 +235,7 @@ export function ShaharApp() {
                 <figcaption>
                   <strong>Playmark</strong>
                   <span>AI שמתקן משחקים</span>
-                  <a href="https://playmark.bar-builds.com">לאתר ←</a>
+                  <a href="https://playmark.bar-builds.com" data-ach="play-playmark" target="_blank" rel="noopener noreferrer">לאתר ←</a>
                 </figcaption>
               </figure>
             </div>
@@ -235,11 +246,12 @@ export function ShaharApp() {
         </section>
 
         {/* --- games, in the shape of the SBS course cards --- */}
-        <section className="shahar-section shahar-muted" id="games" aria-labelledby="games-h">
+        <section className="shahar-section shahar-muted" id="games" aria-labelledby="games-h" data-ach-view="view-games">
           <div className="shahar-wrap">
             <div className="shahar-head" data-reveal>
+              <p className="shahar-stage">שלב 1 מתוך 4</p>
               <h2 id="games-h">המשחקים והכלים</h2>
-              <p>כולם באוויר. אפשר לשחק עכשיו, בלי להתקין.</p>
+              <p>כולם באוויר. כל משחק שתפתח שווה XP, והם נפתחים בלשונית חדשה כדי שלא תאבד את ההתקדמות.</p>
             </div>
             <div className="shahar-courses">
               {GAMES.map((g) => (
@@ -257,8 +269,15 @@ export function ShaharApp() {
                     <p>{g.body}</p>
                     <p className="shahar-with" dir="auto">{g.stack}</p>
                     <p className="shahar-price">{g.status}</p>
-                    <a className="shahar-btn shahar-btn-block" href={g.href}>
+                    <a
+                      className="shahar-btn shahar-btn-block"
+                      href={g.href}
+                      data-ach={`play-${g.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {g.cta}
+                      <XpTag id={`play-${g.id}`} />
                     </a>
                   </div>
                 </article>
@@ -268,9 +287,10 @@ export function ShaharApp() {
         </section>
 
         {/* --- beyond games, in the shape of "Our Services" --- */}
-        <section className="shahar-section" id="more" aria-labelledby="more-h">
+        <section className="shahar-section" id="more" aria-labelledby="more-h" data-ach-view="view-more">
           <div className="shahar-wrap">
             <div className="shahar-head" data-reveal>
+              <p className="shahar-stage">שלב 2 מתוך 4</p>
               <h2 id="more-h">מעבר למשחקים</h2>
               <p>מה שאני מביא לצוות, שחר, מעבר לג&apos;אמים של הערב.</p>
             </div>
@@ -285,7 +305,7 @@ export function ShaharApp() {
                   עמידים. פרויקט Temporal שלי, worker-ים ב-Go, Python ו-TypeScript
                   בתהליך אחד, נבחר ל-Code Exchange של Temporal.
                 </p>
-                <a className="shahar-btn-ghost" href={TEMPORAL}>
+                <a className="shahar-btn-ghost" href={TEMPORAL} target="_blank" rel="noopener noreferrer">
                   ב-Code Exchange
                 </a>
               </article>
@@ -298,7 +318,7 @@ export function ShaharApp() {
                   React, Next.js ו-Node בצד אחד, AWS, Docker, Kubernetes ו-Terraform
                   בצד השני. אני מחזיק מוצר בפרודקשן, לא רק דמו.
                 </p>
-                <a className="shahar-btn-ghost" href={GITHUB}>
+                <a className="shahar-btn-ghost" href={GITHUB} target="_blank" rel="noopener noreferrer">
                   GitHub
                 </a>
               </article>
@@ -307,9 +327,10 @@ export function ShaharApp() {
         </section>
 
         {/* --- the path, in the shape of "Meet Your SBS Games Team" --- */}
-        <section className="shahar-section shahar-muted" id="path" aria-labelledby="path-h">
+        <section className="shahar-section shahar-muted" id="path" aria-labelledby="path-h" data-ach-view="view-path">
           <div className="shahar-wrap">
             <div className="shahar-head" data-reveal>
+              <p className="shahar-stage">שלב 3 מתוך 4</p>
               <h2 id="path-h">
                 איפה <span>בר</span> בנה את זה
               </h2>
@@ -331,9 +352,11 @@ export function ShaharApp() {
         </section>
 
         {/* --- close: the answers his post asks for --- */}
-        <section className="shahar-section" id="answers" aria-labelledby="answers-h">
+        <section className="shahar-section" id="answers" aria-labelledby="answers-h" data-ach-view="view-answers">
           <div className="shahar-wrap shahar-answers" data-reveal>
+            <p className="shahar-stage">שלב 4 מתוך 4 · הבוס</p>
             <h2 id="answers-h">שחר, התשובות לשאלות מהפוסט</h2>
+            <LevelComplete />
             <ol>
               <li>
                 <span className="shahar-q">אפשר להעביר?</span>
@@ -349,14 +372,14 @@ export function ShaharApp() {
               </li>
             </ol>
             <div className="shahar-cta-row">
-              <a className="shahar-btn" href={waHref}>
+              <a className="shahar-btn" href={waHref} data-ach="talk" target="_blank" rel="noopener noreferrer">
                 <WhatsIcon />
                 וואטסאפ
               </a>
-              <a className="shahar-btn-ghost" href={mailHref}>
+              <a className="shahar-btn-ghost" href={mailHref} data-ach="talk">
                 מייל
               </a>
-              <a className="shahar-btn-ghost" href={CV_HREF}>
+              <a className="shahar-btn-ghost" href={CV_HREF} data-ach="cv" target="_blank" rel="noopener noreferrer">
                 קורות חיים (PDF)
               </a>
             </div>
@@ -369,7 +392,7 @@ export function ShaharApp() {
           <div>
             <p className="shahar-foot-name">בר משה</p>
             <p>בילדר AI ומפתח Full-stack. בונה משחקים, כלים ומוצרים עם AI.</p>
-            <a className="shahar-btn" href={waHref}>
+            <a className="shahar-btn" href={waHref} data-ach="talk" target="_blank" rel="noopener noreferrer">
               <WhatsIcon />
               וואטסאפ
             </a>
@@ -382,9 +405,9 @@ export function ShaharApp() {
           </div>
           <div>
             <p className="shahar-foot-h">קישורים</p>
-            <a href={LINKEDIN}>LinkedIn</a>
-            <a href={GITHUB}>GitHub</a>
-            <a href={CV_HREF}>קורות חיים</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={CV_HREF} data-ach="cv" target="_blank" rel="noopener noreferrer">קורות חיים</a>
           </div>
         </div>
         <p className="shahar-wrap shahar-legal">

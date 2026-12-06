@@ -556,3 +556,277 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================================
+   Game layer: HUD, XP tags, toasts, quest log, level complete.
+   ========================================================================= */
+.shahar-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.shahar-hud {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline-start: auto;
+}
+.shahar-lv {
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  height: 36px;
+  padding-inline: 0.5rem;
+  border-radius: 10px;
+  background: var(--shahar-ink);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  direction: ltr;
+  box-shadow: inset 0 -3px 0 #0fb4cc;
+}
+.shahar-xp {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.25rem;
+  font-size: 0.75rem;
+}
+.shahar-xp-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.shahar-xp-num {
+  color: var(--shahar-ink-soft);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.shahar-xp-bar {
+  grid-column: 1 / -1;
+  width: clamp(120px, 16vw, 220px);
+  height: 10px;
+  border-radius: 999px;
+  background: #d3e4ee;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px #0d1f3c22;
+}
+.shahar-xp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to left, #22c55e, #0fb4cc);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.shahar-quest-btn {
+  border: 1px solid var(--shahar-border-strong);
+  background: var(--shahar-surface);
+  color: var(--shahar-ink);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.shahar-quest-btn[aria-expanded="true"] {
+  background: var(--shahar-ink);
+  color: #fff;
+}
+.shahar-quest-log {
+  position: absolute;
+  top: calc(100% + 12px);
+  inset-inline-end: 0;
+  width: min(340px, 92vw);
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  background: var(--shahar-surface);
+  border: 1px solid var(--shahar-border);
+  border-radius: var(--shahar-radius);
+  box-shadow: 0 20px 40px -16px #0d1f3c55;
+  padding: 1rem;
+  z-index: 30;
+}
+.shahar-quest-h {
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+.shahar-quest-log ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.shahar-quest-log li {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--shahar-ink-soft);
+  background: var(--shahar-bg);
+}
+.shahar-quest-log li.is-got {
+  color: var(--shahar-ink);
+  background: #e7f8ee;
+}
+.shahar-quest-log li b {
+  font-size: 0.75rem;
+  color: var(--shahar-accent-ink);
+}
+@media (max-width: 760px) {
+  .shahar-xp-title,
+  .shahar-xp-num,
+  .shahar-pill {
+    display: none;
+  }
+  .shahar-xp-bar {
+    width: 72px;
+  }
+  .shahar-nav {
+    gap: 0.75rem;
+  }
+  .shahar-wordmark > span:last-child {
+    display: none;
+  }
+}
+
+/* stage eyebrow over each section head */
+.shahar-stage {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--shahar-accent) 14%, white);
+  color: var(--shahar-accent-ink);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.shahar-head p.shahar-stage {
+  margin-top: 0;
+}
+
+/* reward chip inside the green card buttons */
+.shahar-xptag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: #ffffff33;
+}
+.shahar-xptag.is-got {
+  background: #0d1f3c33;
+}
+
+/* the clickable portrait */
+.shahar-face-btn {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 50%;
+}
+.shahar-face-btn:hover img {
+  transform: scale(1.03) rotate(-2deg);
+}
+.shahar-face img {
+  transition: transform 0.25s ease;
+}
+.shahar-face-hint {
+  position: absolute;
+  bottom: 6px;
+  inset-inline-start: -6px;
+  background: var(--shahar-green);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  transform: rotate(-8deg);
+  animation: shahar-bob 2.2s ease-in-out infinite;
+}
+
+/* achievement toasts */
+.shahar-toasts {
+  position: fixed;
+  bottom: 1.25rem;
+  inset-inline-start: 1.25rem;
+  z-index: 50;
+  display: grid;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+.shahar-toast {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 260px;
+  max-width: 340px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: var(--shahar-ink);
+  color: #fff;
+  box-shadow:
+    0 0 0 2px #0fb4cc,
+    0 18px 36px -14px #0d1f3c99;
+  animation: shahar-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.shahar-toast-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.shahar-toast small {
+  display: block;
+  color: #7fe0ee;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.shahar-toast strong {
+  display: block;
+  font-size: 0.92rem;
+}
+.shahar-toast em {
+  display: block;
+  font-style: normal;
+  color: #86efac;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.shahar-toast-xp {
+  color: #86efac;
+  font-size: 0.85rem;
+  direction: ltr;
+}
+@keyframes shahar-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+}
+
+/* level complete banner */
+.shahar-complete {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--shahar-radius);
+  background: linear-gradient(to left, #22c55e, #0fb4cc);
+  color: #fff;
+  text-align: start;
+  animation: shahar-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.shahar-complete > span {
+  font-size: 2.2rem;
+}
+.shahar-complete p {
+  font-size: 0.92rem;
+  opacity: 0.95;
+}
