@@ -1,0 +1,558 @@
+/* =========================================================================
+   bar-for-shahar, brand tokens read live off sbsgames.dev (06/12/2026):
+   navy ink #0D1F3C on a pale blue-grey page #EEF5F9, teal accent #0FB4CC,
+   WhatsApp green #22C55E buttons (radius 16 hero / 12 cards), a soft blue
+   gradient hero, white rounded cards. Their face is the system sans; Heebo is
+   the Hebrew stand-in, heavy 800 headline with tight tracking.
+   ========================================================================= */
+
+.shahar-root {
+  --shahar-bg: #eef5f9;
+  --shahar-surface: #ffffff;
+  --shahar-muted: #e6f0f6;
+  --shahar-border: #d3e4ee;
+  --shahar-border-strong: #b8d4e2;
+  --shahar-ink: #0d1f3c;
+  --shahar-ink-soft: #4a5b73;
+  --shahar-accent: #0fb4cc;
+  --shahar-accent-ink: #0a7f91; /* AA on white for small teal text */
+  --shahar-green: #22c55e;
+  --shahar-green-ink: #ffffff;
+  --shahar-green-hover: #16a34a;
+  --shahar-dark: #0b1830;
+  --shahar-radius: 16px;
+  --shahar-maxw: 74rem;
+
+  background: var(--shahar-bg);
+  color: var(--shahar-ink);
+  font-family: var(--shahar-font), ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  min-block-size: 100svh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.shahar-root a {
+  text-decoration: none;
+}
+
+.shahar-wrap {
+  width: 100%;
+  max-width: var(--shahar-maxw);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* --- header / nav: sticky, translucent, like sbsgames.dev --- */
+.shahar-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--shahar-bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in srgb, var(--shahar-border) 60%, transparent);
+}
+.shahar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 68px;
+}
+.shahar-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  direction: ltr;
+}
+.shahar-wordmark b {
+  color: var(--shahar-accent-ink);
+}
+.shahar-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #22c55e, #0fb4cc 55%, #2563eb);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  box-shadow: 0 2px 0 #0d1f3c22;
+}
+.shahar-links {
+  display: flex;
+  gap: 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  margin-inline-start: auto;
+  font-size: 0.95rem;
+}
+.shahar-links a:hover {
+  color: var(--shahar-accent-ink);
+}
+.shahar-pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--shahar-border-strong);
+  background: var(--shahar-surface);
+}
+@media (max-width: 760px) {
+  .shahar-links {
+    display: none;
+  }
+  .shahar-pill {
+    margin-inline-start: auto;
+  }
+}
+
+/* --- buttons --- */
+.shahar-btn,
+.shahar-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 14px 28px;
+  border-radius: var(--shahar-radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.shahar-btn {
+  background: var(--shahar-green);
+  color: var(--shahar-green-ink);
+  box-shadow: 0 6px 18px -8px #22c55e99;
+}
+.shahar-btn:hover {
+  background: var(--shahar-green-hover);
+  transform: translateY(-1px);
+}
+.shahar-btn-ghost {
+  border: 1px solid var(--shahar-border-strong);
+  color: var(--shahar-ink);
+  background: color-mix(in srgb, var(--shahar-surface) 55%, transparent);
+}
+.shahar-btn-ghost:hover {
+  background: var(--shahar-surface);
+}
+.shahar-btn-block {
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px 0;
+}
+.shahar-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* --- hero --- */
+.shahar-hero {
+  position: relative;
+  min-height: calc(100svh - 68px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(to bottom left, #cde8f4, #dff0f8 50%, #f4fafd);
+  padding-block: 3rem 4rem;
+}
+.shahar-hero::before {
+  /* the faint low-poly sheen behind their hero */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, transparent 40%, #ffffff55 40% 52%, transparent 52%),
+    linear-gradient(200deg, transparent 55%, #ffffff40 55% 63%, transparent 63%),
+    linear-gradient(330deg, transparent 60%, #b8d4e230 60% 75%, transparent 75%);
+  pointer-events: none;
+}
+.shahar-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.shahar-eyebrow {
+  color: var(--shahar-accent-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.shahar-hero h1 {
+  font-size: clamp(2.3rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
+}
+.shahar-lead {
+  margin-top: 1.25rem;
+  color: var(--shahar-ink-soft);
+  font-size: 1.08rem;
+  max-width: 40rem;
+}
+
+/* round portraits, arranged like the SBS instructors */
+.shahar-faces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1rem;
+  justify-items: center;
+}
+.shahar-face {
+  margin: 0;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+.shahar-face img {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid #fff;
+  box-shadow: 0 10px 30px -12px #0d1f3c55;
+}
+.shahar-face-main {
+  grid-column: 1 / -1;
+}
+.shahar-face-main img {
+  width: 188px;
+  height: 188px;
+}
+.shahar-face figcaption {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+}
+.shahar-face strong {
+  font-size: 1rem;
+}
+.shahar-face span {
+  color: var(--shahar-ink-soft);
+}
+.shahar-face a {
+  color: var(--shahar-accent-ink);
+  font-weight: 600;
+}
+.shahar-down {
+  position: absolute;
+  bottom: 1.25rem;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: max-content;
+  color: var(--shahar-ink-soft);
+  animation: shahar-bob 2.2s ease-in-out infinite;
+}
+@keyframes shahar-bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 900px) {
+  .shahar-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .shahar-hero {
+    min-height: auto;
+  }
+}
+
+/* --- sections --- */
+.shahar-section {
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+.shahar-muted {
+  background: color-mix(in srgb, var(--shahar-muted) 60%, var(--shahar-bg));
+}
+.shahar-head {
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+.shahar-head h2,
+.shahar-answers h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.shahar-head h2 span {
+  color: var(--shahar-accent);
+}
+.shahar-head p {
+  margin-top: 0.6rem;
+  color: var(--shahar-ink-soft);
+}
+
+/* --- games: SBS course cards --- */
+.shahar-courses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 1000px) {
+  .shahar-courses {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .shahar-courses {
+    grid-template-columns: 1fr;
+  }
+}
+.shahar-course {
+  display: flex;
+  flex-direction: column;
+  background: var(--shahar-surface);
+  border: 1px solid var(--shahar-border);
+  border-radius: var(--shahar-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 16px -10px #0d1f3c40;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.shahar-course:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -14px #0d1f3c55;
+}
+.shahar-course-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--shahar-dark);
+  overflow: hidden;
+}
+.shahar-course-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.shahar-course-img.is-tall img {
+  object-position: top;
+}
+.shahar-course-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #0b1830e6 0%, #0b183066 35%, transparent 65%);
+}
+.shahar-course-img h3 {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.9rem;
+  inset-inline-start: 1.1rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.shahar-course-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.2rem 1.2rem 1.3rem;
+  flex: 1;
+}
+.shahar-course-body > p:first-child {
+  color: var(--shahar-ink-soft);
+  font-size: 0.95rem;
+  flex: 1;
+}
+.shahar-with {
+  color: var(--shahar-accent-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.shahar-price {
+  color: var(--shahar-accent-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+/* --- beyond games: SBS service cards --- */
+.shahar-services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 60rem;
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .shahar-services {
+    grid-template-columns: 1fr;
+  }
+}
+.shahar-service {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--shahar-surface);
+  border: 1px solid var(--shahar-border);
+  border-radius: var(--shahar-radius);
+  padding: 2rem;
+}
+.shahar-service h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.shahar-service p {
+  color: var(--shahar-ink-soft);
+  flex: 1;
+}
+.shahar-service .shahar-btn-ghost {
+  margin-top: 0.5rem;
+  padding: 10px 20px;
+}
+.shahar-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* --- path: SBS team cards --- */
+.shahar-team {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 860px) {
+  .shahar-team {
+    grid-template-columns: 1fr;
+  }
+}
+.shahar-member {
+  text-align: center;
+  background: var(--shahar-surface);
+  border: 1px solid var(--shahar-border);
+  border-radius: var(--shahar-radius);
+  padding: 2rem 1.5rem;
+}
+.shahar-avatar {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--shahar-ink);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  direction: ltr;
+}
+.shahar-member h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.shahar-role {
+  color: var(--shahar-accent-ink);
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0.8rem;
+}
+.shahar-member p:last-child {
+  color: var(--shahar-ink-soft);
+  font-size: 0.95rem;
+}
+
+/* --- answers close --- */
+.shahar-answers {
+  max-width: 48rem;
+  text-align: center;
+}
+.shahar-answers ol {
+  list-style: none;
+  counter-reset: q;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+  text-align: start;
+}
+.shahar-answers li {
+  counter-increment: q;
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  column-gap: 1rem;
+  background: var(--shahar-surface);
+  border: 1px solid var(--shahar-border);
+  border-radius: var(--shahar-radius);
+  padding: 1.1rem 1.25rem;
+}
+.shahar-answers li::before {
+  content: counter(q);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shahar-accent) 15%, white);
+  color: var(--shahar-accent-ink);
+  font-weight: 800;
+}
+.shahar-q {
+  display: block;
+  font-weight: 700;
+}
+.shahar-answers .shahar-cta-row {
+  justify-content: center;
+}
+
+/* --- footer --- */
+.shahar-foot {
+  border-top: 1px solid var(--shahar-border);
+  padding-block: 3rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--shahar-ink-soft);
+}
+.shahar-foot-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+}
+.shahar-foot-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.shahar-foot-grid a:not(.shahar-btn):hover {
+  color: var(--shahar-ink);
+}
+.shahar-foot-grid .shahar-btn {
+  margin-top: 0.5rem;
+  padding: 10px 20px;
+  border-radius: 12px;
+}
+.shahar-foot-name,
+.shahar-foot-h {
+  color: var(--shahar-ink);
+  font-weight: 700;
+}
+.shahar-legal {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--shahar-border);
+  text-align: center;
+  font-size: 0.8rem;
+}
+@media (max-width: 700px) {
+  .shahar-foot-grid {
+    grid-template-columns: 1fr;
+  }
+}
